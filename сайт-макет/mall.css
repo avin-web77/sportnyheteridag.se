@@ -1,0 +1,149 @@
+/* Mall för API-sidor (Allsvenskan, klubbar, spelare) */
+.tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.data-table{width:100%;border-collapse:collapse;font-size:14px}
+.data-table th{background:var(--soft);color:var(--navy);font-weight:800;font-size:12px;text-transform:uppercase;padding:10px 12px;text-align:center;border-bottom:1px solid var(--line)}
+.data-table td{padding:10px 12px;text-align:center;border-bottom:1px solid var(--line)}
+.data-table tr:last-child td{border-bottom:0}
+.data-table .l{text-align:left}
+.data-table a{color:var(--navy);font-weight:700}
+.data-table a:hover{color:var(--blue)}
+.data-table tr.zone-top td:first-child{box-shadow:inset 4px 0 0 var(--yellow)}
+.data-table tr.zone-eu td:first-child{box-shadow:inset 4px 0 0 var(--blue)}
+.data-table tr.zone-rel td:first-child{box-shadow:inset 4px 0 0 var(--red)}
+.crest{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--soft);border:1px solid var(--line);font-size:11px;font-weight:800;margin-right:10px;color:var(--navy)}
+.crest.big{width:64px;height:64px;font-size:20px;margin:0 0 10px}
+.legend{font-size:13px;color:var(--muted);margin-top:12px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:middle}
+.dot.zone-top{background:var(--yellow)}.dot.zone-eu{background:var(--blue)}.dot.zone-rel{background:var(--red)}
+.match-list{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.match-row{display:grid;grid-template-columns:100px 1fr 80px 1fr 100px;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.match-row:last-child{border-bottom:0}
+.match-row.scorer{background:#fff;border:0;border-bottom:1px solid var(--line)}
+.m-date,.m-round{color:var(--muted);font-size:12px}.m-round{text-align:right}
+.m-team{font-weight:700;color:var(--navy)}.m-team.r{text-align:right}
+.m-team a:hover{color:var(--blue)}
+.m-score{text-align:center;font-weight:900;color:var(--navy);background:var(--soft);border-radius:6px;padding:4px 0}
+.m-score.time{color:var(--muted);font-weight:700}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-bottom:22px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px}
+.stat span{display:block;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase}
+.stat b{font-size:22px;color:var(--navy)}
+.club-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.club-card{display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 12px;transition:transform .2s}
+.club-card:hover{transform:translateY(-2px)}
+.club-card b{color:var(--navy);font-size:16px}
+.muted{color:var(--muted);font-size:13px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:6px}
+.facts.col{grid-template-columns:1fr}
+.facts div{background:var(--soft);border-radius:8px;padding:10px 14px}
+.facts span{display:block;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase}
+.facts b{color:var(--navy)}
+.txt{color:#334155;font-size:15px;max-width:760px}
+.more{margin:12px 0 0;font-weight:800}.more a{color:var(--blue)}
+.side-menu{display:grid;gap:4px}
+.side-menu a{padding:8px 10px;border-radius:7px;font-weight:700;color:var(--navy);font-size:14px}
+.side-menu a:hover{background:var(--soft);color:var(--blue)}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin-bottom:10px}
+.faq summary{font-weight:800;color:var(--navy);cursor:pointer}
+.faq p{margin-top:10px;color:#334155;font-size:14px}
+a.tab{text-decoration:none}
+@media(max-width:800px){.match-row{grid-template-columns:70px 1fr 56px 1fr}.m-round{display:none}.facts{grid-template-columns:1fr}}
+
+.club-hero{display:flex;gap:22px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;margin-bottom:22px}
+.crest.huge{width:96px;height:96px;font-size:32px;margin:0;flex:none}
+.form-row2{margin:8px 0 12px;display:flex;gap:6px;align-items:center}
+.form-chip{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:6px;font-size:12px;font-weight:800;color:#fff}
+.form-chip.V{background:var(--green)}.form-chip.O{background:#9ca3af}.form-chip.F{background:var(--red)}
+.anchor-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.data-table tr.hl td{background:#fff8d6}
+html{scroll-behavior:smooth}
+
+.avatar{display:inline-block;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23e5e7eb'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%239ca3af'/%3E%3Cpath d='M14 100c0-22 16-36 36-36s36 14 36 36z' fill='%239ca3af'/%3E%3C/svg%3E") center/cover;flex:none;vertical-align:middle;border:1px solid var(--line)}
+.avatar.sm{width:28px;height:28px;margin-right:10px}
+.avatar.xl{width:110px;height:110px}
+img.crest{object-fit:contain;background:#fff;padding:2px;border-radius:50%}
+img.crest.big,img.crest.huge{border-radius:0;border:0;background:none}
+img.avatar{object-fit:cover}
+
+.nodata{border:2px dashed var(--line);border-radius:var(--radius);padding:18px;color:var(--muted);font-size:14px;background:#fafbfd}
+
+:root{--api:#0b8a4a;--llm:#c2570c}
+.data-table tbody td,.data-table tbody td a{color:var(--api)!important}
+.match-list .m-date,.match-list .m-team,.match-list .m-team a,.match-list .m-score,.match-list .m-round{color:var(--api)!important}
+.stat b,.facts b,.facts b a,.club-card b,.club-card .muted,.score-item span,.upcoming-item .upcoming-teams,.upcoming-item .date,.club-hero .muted,.club-hero .muted a{color:var(--api)!important}
+.crest,.avatar{outline:2px dashed var(--api);outline-offset:1px}
+.txt,.news-card h3,.news-card p,.faq p{color:var(--llm)!important}
+.topbar .lg{margin-left:18px;font-weight:800}
+.topbar .lg.api{color:#4ade80}.topbar .lg.llm{color:#fdba74}.topbar .lg.fix{color:#fff}
+
+h1.api-h1{color:var(--api)!important}
+.match-row.scorer .m-date,.match-row.scorer .m-team,.match-row.scorer .m-team a,.match-row.scorer .m-score{color:var(--api)!important}
+.form-chip{outline:2px dashed var(--api);outline-offset:1px}
+
+/* ===== Mobil / adaptiv ===== */
+.subnav{display:none}
+.page-layout>*{min-width:0}
+.tabs{scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+@media (max-width:1180px){
+  .nav-dd-menu{display:none!important}
+  .nav-caret{display:none}
+  .in-fotboll .sub-fotboll,html:not(.in-fotboll) .sub-more{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}
+  .subnav::-webkit-scrollbar{display:none}
+  .subnav a{flex:none;padding:7px 14px;border:1px solid var(--line);border-radius:99px;font-weight:800;font-size:13px;color:var(--navy);background:#fff}
+  .subnav a:hover{background:var(--soft)}
+  .header__inner{padding-bottom:8px}
+}
+@media (max-width:760px){
+  .topbar .live-small{flex-wrap:wrap;gap:4px 10px}
+  .topbar .lg{margin-left:0;font-size:12px}
+  .breadcrumbs{flex-wrap:wrap}
+  .page-head h1{font-size:30px}
+  .page-head p{font-size:15px}
+  /* flikar: en rad som går att dra i sidled */
+  .filters-row{width:100%}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px;margin-right:-14px}
+  .tab{flex:none;height:38px;padding:0 14px}
+  /* tabeller */
+  .data-table{font-size:13px}
+  .data-table th,.data-table td{padding:9px 7px}
+  .data-table.standings th:nth-child(7),.data-table.standings td:nth-child(7),
+  .data-table.standings th:nth-child(8),.data-table.standings td:nth-child(8){display:none}
+  .crest{width:22px;height:22px;margin-right:7px}
+  .avatar.sm{width:24px;height:24px;margin-right:7px}
+  /* matcher: lag – resultat – lag, datum och omgång på egna rader */
+  .match-row{grid-template-columns:1fr 62px 1fr;gap:6px 8px;padding:12px}
+  .match-row .m-date{grid-column:1/-1}
+  .match-row .m-round{display:block;grid-column:1/-1;text-align:left}
+  .m-team{font-size:14px}
+  .match-row.scorer{grid-template-columns:26px 1fr 42px 1fr}
+  .match-row.scorer .m-date{grid-column:auto}
+  .match-row.scorer>span:last-child{display:none}
+  /* kort och fakta */
+  .stat-row{grid-template-columns:1fr 1fr;gap:10px}
+  .stat b{font-size:19px}
+  .club-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .club-card{padding:16px 8px}
+  .club-hero{flex-direction:column;text-align:center;padding:18px 14px;gap:14px}
+  .crest.huge{width:80px;height:80px}
+  .avatar.xl{width:96px;height:96px}
+  .form-row2{justify-content:center}
+  .anchor-tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;width:100%;scrollbar-width:none}
+  .anchor-tabs .tab{flex:none}
+  .facts{grid-template-columns:1fr}
+  .side-menu a{padding:11px 10px}
+  .faq details{padding:12px 14px}
+  .news-card__body{padding:14px}
+  .sidebar{margin-top:6px}
+}
+@media (max-width:380px){
+  .club-grid{grid-template-columns:1fr}
+  .stat-row{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .data-table td.l a{white-space:nowrap}
+  .topbar__meta{display:none}
+  .topbar .lg{font-size:11px}
+}
+@media (max-width:760px){.data-table td:not(.l){white-space:nowrap}}
+.v{color:var(--api)!important}
