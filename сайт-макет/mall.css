@@ -88,7 +88,7 @@ h1.api-h1{color:var(--api)!important}
 @media (max-width:1180px){
   .nav-dd-menu{display:none!important}
   .nav-caret{display:none}
-  .in-fotboll .sub-fotboll,html:not(.in-fotboll) .sub-more{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}
+  html:not(.in-fotboll) .sub-more{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}
   .subnav::-webkit-scrollbar{display:none}
   .subnav a{flex:none;padding:7px 14px;border:1px solid var(--line);border-radius:99px;font-weight:800;font-size:13px;color:var(--navy);background:#fff}
   .subnav a:hover{background:var(--soft)}
@@ -147,3 +147,10 @@ h1.api-h1{color:var(--api)!important}
 }
 @media (max-width:760px){.data-table td:not(.l){white-space:nowrap}}
 .v{color:var(--api)!important}
+
+.fb-nav{display:flex;gap:8px;overflow-x:auto;padding-top:0;padding-bottom:6px;margin:-6px auto 18px;scrollbar-width:none}
+.fb-nav::-webkit-scrollbar{display:none}
+.fb-back,.fb-chip{flex:none;display:inline-flex;align-items:center;padding:8px 15px;border-radius:99px;font-weight:800;font-size:13px;border:1px solid #e5e7eb;background:#fff;color:#071f44;text-decoration:none;min-height:38px}
+.fb-back{background:#071f44;color:#fff;border-color:#071f44}
+.fb-chip.on{background:#0b57d0;border-color:#0b57d0;color:#fff}
+.fb-chip:hover{border-color:#0b57d0}
